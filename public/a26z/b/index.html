@@ -1,0 +1,386 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>B is for Between Scylla and Charybdis | a26z</title>
+  <link rel="stylesheet" href="../styles.css">
+  <style>
+    .chart-toolbar {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: center;
+      gap: 10px;
+      margin-bottom: 14px;
+    }
+    .chart-controls {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 6px;
+    }
+    .track-btn {
+      appearance: none;
+      background: var(--paper);
+      border: 1px solid var(--rule-strong);
+      color: var(--ink-soft);
+      font-family: var(--mono);
+      font-size: 11px;
+      padding: 5px 10px;
+      cursor: pointer;
+      border-radius: 3px;
+      transition: all 0.15s ease;
+    }
+    .track-btn:hover {
+      border-color: var(--ink);
+      color: var(--ink);
+    }
+    .track-btn.active {
+      background: var(--ink);
+      color: var(--paper);
+      border-color: var(--ink);
+    }
+    .chart-frame {
+      background: var(--paper);
+      border: 1px solid var(--rule-strong);
+      padding: 10px;
+      overflow-x: auto;
+    }
+    .chart-svg {
+      display: block;
+      width: 100%;
+      height: auto;
+      min-width: 560px;
+    }
+    .track-group {
+      transition: opacity 0.2s ease;
+    }
+    .chart-svg.focus-1 .track-group:not(.track-1),
+    .chart-svg.focus-2 .track-group:not(.track-2),
+    .chart-svg.focus-3 .track-group:not(.track-3) {
+      opacity: 0.18;
+    }
+    .track-cards {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(210px, 1fr));
+      gap: 12px;
+      margin-top: 16px;
+    }
+    .track-card {
+      background: var(--paper);
+      border: 1px solid var(--rule);
+      border-top: 3px solid var(--ink-muted);
+      padding: 14px 15px;
+      cursor: pointer;
+      transition: border-color 0.15s ease, background 0.15s ease, opacity 0.2s ease;
+    }
+    .track-card:hover {
+      background: var(--surface);
+      border-color: var(--ink);
+    }
+    .track-card.t1 { border-top-color: #6b6359; }
+    .track-card.t2 { border-top-color: var(--rubric); }
+    .track-card.t3 { border-top-color: var(--fragment); }
+    .track-card.dimmed { opacity: 0.45; }
+    .track-card .tc-kicker {
+      font-family: var(--mono);
+      font-size: 10px;
+      text-transform: uppercase;
+      letter-spacing: 0.07em;
+      color: var(--ink-muted);
+      margin-bottom: 4px;
+    }
+    .track-card.t2 .tc-kicker { color: var(--rubric); }
+    .track-card.t3 .tc-kicker { color: var(--fragment); }
+    .track-card h3 {
+      font-family: var(--serif);
+      font-size: 1.02rem;
+      margin: 0 0 6px;
+      line-height: 1.25;
+    }
+    .track-card p {
+      font-size: 0.86rem;
+      color: var(--ink-soft);
+      margin: 0 0 10px;
+      line-height: 1.45;
+    }
+    .track-outcome {
+      font-family: var(--mono);
+      font-size: 11px;
+      font-weight: 700;
+      color: var(--ink);
+      padding-top: 8px;
+      border-top: 1px dashed var(--rule-strong);
+    }
+    .track-card.t2 .track-outcome { color: var(--rubric); }
+    .track-card.t3 .track-outcome { color: var(--fragment); }
+    .letter-prompt {
+      background: var(--paper-deep);
+      border-left: 4px solid var(--rubric);
+      padding: 18px 20px;
+      margin: 26px 0;
+    }
+    .letter-prompt p {
+      margin: 0;
+      font-family: var(--serif);
+      font-size: 1.08rem;
+      color: var(--ink);
+    }
+    .letter-footnote {
+      margin-top: 28px;
+      padding-top: 16px;
+      border-top: 1px solid var(--rule);
+      font-size: 0.88rem;
+      color: var(--ink-muted);
+      line-height: 1.55;
+    }
+  </style>
+</head>
+<body>
+  <div class="wrap">
+    <header class="topbar">
+      <a class="brand-mark" href="../index.html"><span class="brand-dot"></span> &larr; Back to A&ndash;Z Map</a>
+      <span>Coordinate 2 of 26</span>
+    </header>
+
+    <section class="letter-hero">
+      <div class="dropcap">B</div>
+      <div>
+        <div class="letter-meta">
+          <span class="badge badge-draft">Draft</span>
+          <span>Format: Tactical Chart + Draft</span>
+          <span>/a26z/b</span>
+        </div>
+        <h1>Between Scylla and Charybdis</h1>
+        <p class="letter-hook">Why trying to save everyone doubles the cost, and why Circe told Odysseus to row.</p>
+      </div>
+    </section>
+
+    <main class="letter-body">
+      <p>People quote "between Scylla and Charybdis" as if it meant splitting the difference between two bad options. Homer says the exact opposite. In Book XII of the <em>Odyssey</em>, Circe tells Odysseus not to sail down the middle. If he drifts toward the whirlpool Charybdis, he loses the entire ship. If he hugs the cliff of the six-headed monster Scylla, she will snatch six men, one for each head.</p>
+
+      <p>Odysseus asks the natural heroic question: can he strap on his armor, stand on the foredeck, and fight her off? Circe shuts him down. Scylla is immortal. You cannot kill her. If you pause beside her cliff to put on a fight, she will simply lunge a second time and take double, a dozen instead of six. Her advice is one word: <strong>row</strong>.</p>
+
+      <div class="artifact-card">
+        <div class="chart-toolbar">
+          <div class="artifact-label" style="margin:0;">Visual Artifact 01 &middot; Three-Track Strait Chart (Homer, Book XII)</div>
+          <div class="chart-controls" role="group" aria-label="Highlight track">
+            <button class="track-btn active" data-track="all">All Tracks</button>
+            <button class="track-btn" data-track="1">1: Charybdis</button>
+            <button class="track-btn" data-track="2">2: Pause &amp; Fight</button>
+            <button class="track-btn" data-track="3">3: Row Hard</button>
+          </div>
+        </div>
+
+        <div class="chart-frame">
+          <svg id="strait-chart" class="chart-svg" viewBox="0 0 840 460" role="img" aria-labelledby="chart-title chart-desc">
+            <title id="chart-title">Three-Track Navigational Chart of Scylla and Charybdis</title>
+            <desc id="chart-desc">A maritime tactical chart showing three routes through a narrow strait: Track 1 drifts into Charybdis and loses the whole ship; Track 2 pauses to fight Scylla and loses 12 men in two strikes; Track 3 rows hard past Scylla, taking a bounded loss of 6 men so the ship survives.</desc>
+            <defs>
+              <pattern id="land-hatch" width="8" height="8" patternUnits="userSpaceOnUse" patternTransform="rotate(35)">
+                <line x1="0" y1="0" x2="0" y2="8" stroke="#cfc4b0" stroke-width="1"/>
+              </pattern>
+              <marker id="arrow-slate" viewBox="0 0 10 10" refX="7" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+                <path d="M 0 1 L 10 5 L 0 9 z" fill="#2e5568"/>
+              </marker>
+              <marker id="arrow-rubric" viewBox="0 0 10 10" refX="7" refY="5" markerWidth="6.5" markerHeight="6.5" orient="auto-start-reverse">
+                <path d="M 0 1 L 10 5 L 0 9 z" fill="#9e3a26"/>
+              </marker>
+              <marker id="arrow-muted" viewBox="0 0 10 10" refX="7" refY="5" markerWidth="6.5" markerHeight="6.5" orient="auto-start-reverse">
+                <path d="M 0 1 L 10 5 L 0 9 z" fill="#6b6359"/>
+              </marker>
+            </defs>
+
+            <!-- Parchment sea & double chart border -->
+            <rect x="0" y="0" width="840" height="460" fill="#faf7f1"/>
+            <rect x="14" y="14" width="812" height="432" fill="#f7f2e7" stroke="#1b1815" stroke-width="1.5"/>
+            <rect x="20" y="20" width="800" height="420" fill="none" stroke="#bfb39c" stroke-width="0.9"/>
+
+            <!-- Subtle nautical grid / rhumb lines -->
+            <g stroke="#e3dac8" stroke-width="0.8">
+              <line x1="20" y1="125" x2="820" y2="125"/>
+              <line x1="20" y1="230" x2="820" y2="230"/>
+              <line x1="20" y1="335" x2="820" y2="335"/>
+              <line x1="220" y1="20" x2="220" y2="440"/>
+              <line x1="420" y1="20" x2="420" y2="440"/>
+              <line x1="620" y1="20" x2="620" y2="440"/>
+            </g>
+
+            <!-- Chart coordinate labels -->
+            <g font-family="ui-monospace, SFMono-Regular, Menlo, monospace" font-size="9.5" fill="#7b7267" letter-spacing="0.06em">
+              <text x="30" y="34">NARROW STRAIT &middot; PASSAGE ANALYSIS</text>
+              <text x="698" y="34">38&deg;15'N &middot; 15&deg;38'E</text>
+              <text x="412" y="36" text-anchor="middle" font-weight="700" fill="#2e5568">OPEN WATER &uarr;</text>
+            </g>
+
+            <!-- Compass Rose (top-left clean line art) -->
+            <g transform="translate(82, 86)" stroke="#7b7267" fill="none">
+              <circle cx="0" cy="0" r="22" stroke-width="0.8"/>
+              <line x1="0" y1="-28" x2="0" y2="28" stroke-width="0.9"/>
+              <line x1="-22" y1="0" x2="22" y2="0" stroke-width="0.8"/>
+              <polygon points="0,-24 4,-6 0,-9 -4,-6" fill="#1b1815" stroke="none"/>
+              <text x="0" y="-31" text-anchor="middle" font-family="ui-monospace, monospace" font-size="9" font-weight="700" fill="#1b1815" stroke="none">N</text>
+            </g>
+
+            <!-- West Shore: Sicily / Charybdis Side -->
+            <path d="M 20 138 L 96 150 Q 146 172 140 228 Q 134 282 104 338 L 76 440 L 20 440 Z" fill="#ebe3d2" stroke="#1b1815" stroke-width="1.3"/>
+            <path d="M 20 138 L 96 150 Q 146 172 140 228 Q 134 282 104 338 L 76 440 L 20 440 Z" fill="url(#land-hatch)"/>
+            <text x="34" y="218" font-family="Georgia, serif" font-size="14" font-weight="700" fill="#1b1815">WEST</text>
+            <text x="34" y="235" font-family="ui-monospace, monospace" font-size="10" fill="#4e473f" letter-spacing="0.05em">CHARYBDIS</text>
+            <text x="34" y="250" font-family="ui-monospace, monospace" font-size="9.5" fill="#7b7267">TOTAL LOSS</text>
+
+            <!-- Charybdis Whirlpool Concentric Eddies -->
+            <g transform="translate(248, 232)">
+              <circle cx="0" cy="0" r="82" fill="none" stroke="#a69c8b" stroke-width="1" stroke-dasharray="4 5"/>
+              <circle cx="0" cy="0" r="56" fill="none" stroke="#7b7267" stroke-width="1.1" stroke-dasharray="6 4"/>
+              <circle cx="0" cy="0" r="32" fill="#e9e1d1" fill-opacity="0.7" stroke="#4e473f" stroke-width="1.2"/>
+              <path d="M -18 -6 A 18 18 0 1 1 8 16 A 11 11 0 1 1 -5 -8" fill="none" stroke="#1b1815" stroke-width="1.4"/>
+              <circle cx="0" cy="0" r="3.5" fill="#1b1815"/>
+              <text x="0" y="-90" text-anchor="middle" font-family="ui-monospace, monospace" font-size="9.5" fill="#6b6359">OUTER EDDY: FEELS CALM HERE</text>
+            </g>
+
+            <!-- East Shore: Calabria / Scylla Cliff -->
+            <path d="M 820 82 L 732 104 L 688 148 L 656 188 L 646 226 L 664 268 L 716 322 L 748 440 L 820 440 Z" fill="#ebe3d2" stroke="#1b1815" stroke-width="1.3"/>
+            <path d="M 820 82 L 732 104 L 688 148 L 656 188 L 646 226 L 664 268 L 716 322 L 748 440 L 820 440 Z" fill="url(#land-hatch)"/>
+            <text x="688" y="206" font-family="Georgia, serif" font-size="14" font-weight="700" fill="#1b1815">EAST CLIFF</text>
+            <text x="688" y="223" font-family="ui-monospace, monospace" font-size="10" fill="#9e3a26" font-weight="700" letter-spacing="0.05em">SCYLLA</text>
+            <text x="688" y="238" font-family="ui-monospace, monospace" font-size="9.5" fill="#7b7267">6 HEADS &middot; IMMORTAL</text>
+
+            <!-- Six hazard reef teeth along Scylla's reach -->
+            <g stroke="#9e3a26" stroke-width="1.3" opacity="0.65">
+              <line x1="654" y1="168" x2="628" y2="164"/>
+              <line x1="646" y1="186" x2="618" y2="184"/>
+              <line x1="640" y1="205" x2="612" y2="205"/>
+              <line x1="638" y1="224" x2="610" y2="226"/>
+              <line x1="644" y1="244" x2="616" y2="248"/>
+              <line x1="654" y1="262" x2="626" y2="268"/>
+            </g>
+
+            <!-- Approach marker at bottom -->
+            <g transform="translate(468, 412)">
+              <polygon points="0,-10 7,8 0,4 -7,8" fill="#1b1815"/>
+              <text x="0" y="22" text-anchor="middle" font-family="ui-monospace, monospace" font-size="10" font-weight="700" fill="#1b1815" letter-spacing="0.08em">APPROACH</text>
+            </g>
+
+            <!-- TRACK 1: Drift / Freeze into Charybdis -->
+            <g class="track-group track-1">
+              <path d="M 464 402 C 425 362, 368 338, 322 296 C 296 272, 286 248, 258 238" fill="none" stroke="#6b6359" stroke-width="2.4" stroke-dasharray="7 5" marker-end="url(#arrow-muted)"/>
+              <rect x="148" y="346" width="194" height="50" rx="3" fill="#fffdf8" stroke="#6b6359" stroke-width="1"/>
+              <text x="158" y="364" font-family="ui-monospace, monospace" font-size="10" font-weight="700" fill="#6b6359">TRACK 1 &middot; FREEZE / DRIFT</text>
+              <text x="158" y="381" font-family="Georgia, serif" font-size="12" fill="#1b1815">Whole ship lost.</text>
+            </g>
+
+            <!-- TRACK 2: Pause & Fight (Superman Move) -> 12 lost -->
+            <g class="track-group track-2">
+              <path d="M 472 402 C 514 358, 568 318, 586 266 C 596 236, 558 228, 564 202 C 570 176, 602 184, 594 152 C 586 118, 562 92, 548 58" fill="none" stroke="#9e3a26" stroke-width="2.6" stroke-dasharray="4 4" marker-end="url(#arrow-rubric)"/>
+              <!-- Strike 1 -->
+              <circle cx="585" cy="252" r="6" fill="#9e3a26"/>
+              <text x="585" y="255.5" text-anchor="middle" font-family="ui-monospace, monospace" font-size="8.5" font-weight="700" fill="#fff">6</text>
+              <!-- Strike 2 -->
+              <circle cx="592" cy="166" r="6" fill="#9e3a26"/>
+              <text x="592" y="169.5" text-anchor="middle" font-family="ui-monospace, monospace" font-size="8.5" font-weight="700" fill="#fff">6</text>
+              <!-- Label -->
+              <rect x="526" y="330" width="186" height="58" rx="3" fill="#f6e7e2" stroke="#9e3a26" stroke-width="1.1"/>
+              <text x="536" y="348" font-family="ui-monospace, monospace" font-size="10" font-weight="700" fill="#9e3a26">TRACK 2 &middot; PAUSE &amp; FIGHT</text>
+              <text x="536" y="364" font-family="Georgia, serif" font-size="11.5" fill="#1b1815">Second strike: 12 lost.</text>
+              <text x="536" y="379" font-family="ui-monospace, monospace" font-size="9.5" fill="#7b7267">Then you row on anyway.</text>
+            </g>
+
+            <!-- TRACK 3: Circe's Heading (Row Hard) -> 6 lost, ship clears -->
+            <g class="track-group track-3">
+              <path d="M 468 400 C 482 336, 496 276, 496 218 C 496 158, 480 108, 466 56" fill="none" stroke="#2e5568" stroke-width="3.2" marker-end="url(#arrow-slate)"/>
+              <!-- Single bounded strike -->
+              <circle cx="496" cy="218" r="6.5" fill="#2e5568"/>
+              <text x="496" y="221.5" text-anchor="middle" font-family="ui-monospace, monospace" font-size="8.5" font-weight="700" fill="#fff">6</text>
+              <!-- Label -->
+              <rect x="292" y="64" width="166" height="58" rx="3" fill="#e6eef2" stroke="#2e5568" stroke-width="1.2"/>
+              <text x="302" y="82" font-family="ui-monospace, monospace" font-size="10" font-weight="700" fill="#2e5568">TRACK 3 &middot; ROW HARD</text>
+              <text x="302" y="98" font-family="Georgia, serif" font-size="11.5" fill="#1b1815">6 lost. Ship survives.</text>
+              <text x="302" y="113" font-family="ui-monospace, monospace" font-size="9.5" fill="#4e473f">Bounded, unchosen toll.</text>
+            </g>
+          </svg>
+        </div>
+
+        <div class="track-cards" aria-label="Three route outcomes">
+          <div class="track-card t1" data-card="1">
+            <div class="tc-kicker">Track 1 &middot; Charybdis</div>
+            <h3>Freeze, deny, or drift</h3>
+            <p>Hold out for a zero-loss path or lose momentum in the narrows. The outer eddy feels calm until the current owns the hull.</p>
+            <div class="track-outcome">Cost: Whole ship lost</div>
+          </div>
+          <div class="track-card t2" data-card="2">
+            <div class="tc-kicker">Track 2 &middot; The Superman Move</div>
+            <h3>Pause and fight Scylla</h3>
+            <p>Strap on armor, stop the mission to save everyone, and swing at something you cannot kill. She strikes again before you accept it and sail on.</p>
+            <div class="track-outcome">Cost: 12 lost (double, a dozen)</div>
+          </div>
+          <div class="track-card t3" data-card="3">
+            <div class="tc-kicker">Track 3 &middot; Circe's Order</div>
+            <h3>Full speed ahead</h3>
+            <p>Accept that the toll is real and not yours to hand-pick. Keep the oars in the water so the rest of the crew makes it out, even dizzied and scarred.</p>
+            <div class="track-outcome">Cost: 6 lost &middot; Ship clears</div>
+          </div>
+        </div>
+      </div>
+
+      <h2>Why Hollywood Gets the Strait Wrong</h2>
+      <p>Modern cinema trains us for Track 2. Watch <em>Mission: Impossible</em>, Bond, or <em>Superman</em>: the hero stops everything to rescue one or two people, puts the entire mission on the line, and pulls it off cleanly. Nobody pays the real price. That works on screen. It rarely works in a real strait.</p>
+
+      <p>Notice what Homer refuses to let Odysseus do. He does not get to play Superman, and he does not get a Sophie's Choice either. Odysseus does not pick which six crewmen die. He knows only that the toll is real, one for each head, and that stopping to fight an immortal hazard turns an unavoidable loss into a needless one. Real agency in the narrows is not pretending we can walk away unscathed. It is recognizing a losing fight early enough to cut our costs and keep rowing.</p>
+
+      <h2>What Sits Exposed on Deck</h2>
+      <p>Through every major technological turn, agriculture, industry, networks, humanity has paid a real toll. AI will be no different. Professions, crafts, languages, familiar identities: much of what sits exposed on deck right now is already within reach of the cliff. The rest of these twenty-six letters are speculation about what gets hit and how.</p>
+
+      <p>No single person gets to choose who or what Scylla takes. The question each of us faces is narrower and more practical: where are we stalling in the channel right now, fighting a battle that only doubles the casualties, and if we row hard instead, what can we still save?</p>
+
+      <div class="letter-prompt">
+        <p><strong>Handoff to C:</strong> Once you accept you are in a narrow strait, the next decision is who you listen to at the helm. Trust the pilot who names the shoals, not the one promising clear water.</p>
+      </div>
+
+      <p class="letter-footnote"><strong>Note:</strong> I sailed through the real Strait of Messina about a decade ago on a 50-foot catamaran, sharing the channel with ferries. The crossing itself was ordinary, yet Homer's passage has stayed with me in different contexts ever since.</p>
+    </main>
+
+    <aside class="wip-strip" aria-label="Work in Progress feedback">
+      <div class="wip-copy">
+        <strong>Work in Progress &middot; Wrong in Public</strong>
+        <span>Ask: does the Three-Track frame hold, and what are we stalling on right now?</span>
+      </div>
+      <a class="wip-btn" href="https://docs.google.com/document/d/1p2cVnxg-OOSx8iHSXZXjtSoC-xQKs-y2U1Nz9S-ZWCc/edit" target="_blank" rel="noopener">Open Letter B in Google Docs &rarr;</a>
+    </aside>
+
+    <nav class="letter-nav" aria-label="Adjacent letters">
+      <a href="../a/index.html">&larr; A: Algocracy</a>
+      <a href="../c/index.html">C: Cassandras and Confident Men &rarr;</a>
+    </nav>
+
+    <footer class="site-foot">
+      <span>existin.tel/a26z/b</span>
+      <span>Part of the 26-coordinate Abecedary</span>
+    </footer>
+  </div>
+
+  <script>
+    (function () {
+      const svg = document.getElementById('strait-chart');
+      const btns = document.querySelectorAll('.track-btn');
+      const cards = document.querySelectorAll('.track-card');
+
+      function selectTrack(track) {
+        svg.classList.remove('focus-1', 'focus-2', 'focus-3');
+        if (track !== 'all') svg.classList.add('focus-' + track);
+
+        btns.forEach(b => b.classList.toggle('active', b.dataset.track === track));
+        cards.forEach(c => {
+          c.classList.toggle('dimmed', track !== 'all' && c.dataset.card !== track);
+        });
+      }
+
+      btns.forEach(b => b.addEventListener('click', () => selectTrack(b.dataset.track)));
+      cards.forEach(c => c.addEventListener('click', () => {
+        const current = svg.classList.contains('focus-' + c.dataset.card);
+        selectTrack(current ? 'all' : c.dataset.card);
+      }));
+    })();
+  </script>
+</body>
+</html>
